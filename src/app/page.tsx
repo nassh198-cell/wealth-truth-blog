@@ -58,6 +58,21 @@ export default function Home() {
               <h3 className="text-2xl font-black text-toss-dark z-20 leading-tight mb-2">2장: 누가 돈의 <br />주인인가</h3>
               <p className="text-toss-dark/60 text-xs z-20 font-bold uppercase tracking-widest">VIEW LESSON ➜</p>
             </Link>
+
+            {/* Chapter 3 Card (NEW) */}
+            <Link href="/series/wealth-truth/ch3" className="min-w-[280px] md:min-w-[320px] aspect-[9/16] bg-red-100 rounded-[40px] p-8 flex flex-col justify-end relative overflow-hidden group shadow-xl">
+              <div className="absolute inset-0 bg-gradient-to-t from-red-900/20 via-transparent to-transparent z-10"></div>
+              <span className="absolute top-8 left-8 z-20 bg-red-500 text-white text-[10px] font-black px-2 py-1 rounded">HOT</span>
+              <h3 className="text-2xl font-black text-red-900 z-20 leading-tight mb-2">3장: 은행이 <br />망한다면?</h3>
+              <p className="text-red-900/60 text-xs z-20 font-bold uppercase tracking-widest">VIEW LESSON ➜</p>
+            </Link>
+
+            {/* Chapter 4 Card (NEW) */}
+            <Link href="/series/wealth-truth/ch4" className="min-w-[280px] md:min-w-[320px] aspect-[9/16] bg-indigo-600 rounded-[40px] p-8 flex flex-col justify-end relative overflow-hidden group shadow-xl">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10"></div>
+              <h3 className="text-2xl font-black text-white z-20 leading-tight mb-2">4장: 돈의 <br />수도꼭지</h3>
+              <p className="text-white/60 text-xs z-20 font-bold uppercase tracking-widest">VIEW LESSON ➜</p>
+            </Link>
           </div>
         </section>
 
