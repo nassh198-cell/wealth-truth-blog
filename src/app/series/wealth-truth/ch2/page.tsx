@@ -26,11 +26,11 @@ export default function Chapter2Page() {
                         </div>
                         <h3 className="text-lg font-bold mb-2 group-hover:text-toss-terra transition-colors">왜 그들만 부자가 되는가?</h3>
                         <p className="text-sm text-gray-600 mb-4 line-clamp-3">
-                            2장: 누가 돈의 주인인가. 은행의 신용창조 시스템과 자본주의의 부채 원리를 다룹니다.
+                            2장: 누가 돈의 주인인가. 은행이 돈을 불리는 마법 같은 원리와 우리가 빚을 지게 되는 이유를 알아봅니다.
                         </p>
                         <div className="flex gap-2">
-                            <span className="px-2 py-1 bg-red-50 text-red-600 text-xs font-medium rounded-md">#지급준비율</span>
-                            <span className="px-2 py-1 bg-red-50 text-red-600 text-xs font-medium rounded-md">#신용창조</span>
+                            <span className="px-2 py-1 bg-red-50 text-red-600 text-xs font-medium rounded-md">#은행의비밀</span>
+                            <span className="px-2 py-1 bg-red-50 text-red-600 text-xs font-medium rounded-md">#빚의탄생</span>
                         </div>
                     </div>
 
@@ -39,7 +39,7 @@ export default function Chapter2Page() {
                         <div className="absolute top-0 left-0 w-2 h-full bg-toss-blue group-hover:w-3 transition-all"></div>
                         <div className="text-xs font-bold text-toss-blue uppercase tracking-wider mb-2">Insight</div>
                         <blockquote className="text-xl font-medium text-gray-800 leading-relaxed">
-                            "돈은 은행이 만드는 것이고, 그 돈은 누군가의 빚이다."
+                            "은행은 내 돈을 보관해 주는 금고가 아니다. 돈 장사를 하는 가게일 뿐이다."
                         </blockquote>
                         <div className="mt-4 flex items-center justify-between">
                             <div className="flex items-center gap-2">
@@ -63,50 +63,67 @@ export default function Chapter2Page() {
                         {/* Header */}
                         <header className="mb-10 relative z-10">
                             <h1 className="text-4xl md:text-5xl font-black text-gray-900 mb-6 leading-tight">
-                                <span className="text-toss-blue">은행</span>은 어떻게<br />
-                                <span className="highlight-yellow">돈을 복사</span>하는가?
+                                은행은 어떻게<br />
+                                <span className="highlight-yellow">돈을 뻥튀기</span>할까?
                             </h1>
                             <div className="flex items-center gap-4 text-gray-400 text-sm">
-                                <span>Fact Checked ✅</span>
+                                <span>쉬운 경제 ✅</span>
                                 <span className="w-1 h-1 rounded-full bg-gray-300"></span>
-                                <span>한국은행 자료 반영</span>
+                                <span>고등학생 눈높이</span>
                             </div>
                         </header>
 
                         {/* Body Text */}
                         <div className="prose prose-lg text-gray-700 leading-8 relative z-10">
+
+                            {/* 🖼️ Visual Aid: Money Magic */}
+                            <div className="my-8 rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                                <img
+                                    src="/images/ch2_magic.png"
+                                    alt="은행의 신용창조 마법"
+                                    className="w-full h-auto object-cover"
+                                />
+                                <div className="bg-gray-50 p-3 text-center text-sm text-gray-500">
+                                    ▲ 은행은 100원을 1,000원으로 불리는 '마법'을 부립니다.
+                                </div>
+                            </div>
+
                             <p className="first-letter:text-5xl first-letter:font-bold first-letter:float-left first-letter:mr-3 first-letter:text-toss-blue">
-                                우리가 은행에 예금한 100만 원은 금고에 그대로 있을까요? 절대로 아닙니다.
-                                은행은 법적으로 정해진 일부(지급준비금)만 남기고, 나머지는 대출해 줄 수 있습니다.
+                                우리가 은행에 예금한 100만 원, 은행 금고에 고스란히 있을까요?
+                                <b>절대 아닙니다.</b>
                             </p>
                             <p>
-                                대한민국 시중은행의 평균적인 <b>지급준비율은 약 7% 내외</b>입니다. [출처: 한국은행, 2024]
-                                즉, 은행은 내가 맡긴 100만 원 중 7만 원만 실제 현금으로 보관하고, 나머지 93만 원은 다른 사람에게 빌려줍니다.
-                                놀랍게도 내 통장에는 여전히 100만 원이 찍혀 있고, 돈을 빌린 사람 통장에도 93만 원이 생깁니다.
+                                은행은 법적으로 딱 7% 정도만 남겨두고(약 7만 원), 나머지 93만 원은 다른 사람에게 대출해 줍니다. [출처: 한국은행 지급준비율 기준]
+                            </p>
+                            <p>
+                                그런데 신기한 일이 벌어집니다. 내 통장에는 여전히 "100만 원"이 찍혀 있고,
+                                돈을 빌려 간 사람의 통장에도 "93만 원"이 생깁니다.
+                                <b>분명 100만 원이었는데, 순식간에 193만 원이 된 것이죠!</b>
                             </p>
 
                             <div className="my-8 p-6 bg-blue-50 rounded-xl border-l-4 border-toss-blue">
                                 <h4 className="font-bold text-toss-blue mb-2 flex items-center gap-2">
-                                    📘 경제 용어: 신용창조 (Credit Creation)
+                                    🎩 '신용 창조'라는 마술
                                 </h4>
                                 <p className="text-sm text-gray-700 mb-0">
-                                    은행이 대출을 반복하면서 본원통화(실제 현금)보다 훨씬 많은 파생통화(숫자상의 돈)를 만들어내는 과정을 말합니다.
-                                    이것이 현대 자본주의에서 돈이 늘어나는 핵심 원리입니다.
+                                    어려운 말로 '신용 창조'라고 하지만, 쉽게 말해 <b>'돈 복사'</b>입니다.
+                                    은행이 대출을 해줄 때마다 세상에 없던 돈이 뿅! 하고 생겨납니다.
+                                    우리가 쓰는 돈의 90% 이상은 이렇게 은행이 만들어낸 '가짜 돈(숫자)'입니다.
                                 </p>
                             </div>
 
                             <h3 className="text-2xl font-bold text-gray-900 mt-12 mb-6">
-                                빚이 있어야 굴러가는 자본주의
+                                빚이 많아지면 물가가 오른다
                             </h3>
                             <p>
-                                시중에 돈이 많아진다는 것은 누군가가 끊임없이 대출(빚)을 받고 있다는 뜻입니다.
-                                빚이 늘어나면 통화량이 팽창하고, 돈의 가치는 떨어집니다.
-                                그래서 자본주의 사회에서 물가 상승(인플레이션)은 일시적 현상이 아니라 구조적 필연입니다.
+                                시중에 돈(숫자)이 많아지면 어떻게 될까요? 돈이 흔해지니까 가치가 떨어집니다.
+                                돈 가치가 떨어지니 짜장면 가격, 아파트 가격은 오를 수밖에 없습니다.
+                            </p>
+                            <p>
+                                결국 <b>"열심히 일해서 돈을 모으는 사람"</b>은 은행이 돈을 찍어낼수록 손해를 보고,
+                                <b>"빚을 내서 아파트를 산 사람"</b>은 돈 가치 하락의 덕을 보게 되는 구조인 것입니다.
                             </p>
 
-                            <p className="text-sm text-gray-400 mt-8 border-t border-gray-100 pt-4">
-                                * 본 내용은 '부분지급준비제도'의 이해를 돕기 위한 설명이며, 실제 은행의 대출 프로세스는 더 복잡한 신용 평가 과정을 거칩니다.
-                            </p>
                         </div>
 
                         {/* 🌊 Deep Dive Accordion */}
@@ -114,15 +131,19 @@ export default function Chapter2Page() {
                             <details className="group">
                                 <summary className="flex justify-between items-center p-6 cursor-pointer bg-gray-50 hover:bg-gray-100 transition-colors">
                                     <h3 className="font-bold text-lg text-gray-800 flex items-center gap-2">
-                                        🌊 Deep Dive: 그래서 '빚'은 왜 무서운가?
+                                        🌊 더 깊이 보기: 뱅크런(Bank Run)이 뭘까?
                                     </h3>
                                     <span className="text-2xl transition-transform group-open:rotate-180">👇</span>
                                 </summary>
                                 <div className="p-6 md:p-8 bg-white prose prose-blue">
                                     <p>
-                                        과도한 빚은 개인에게는 고통이지만, 자본주의 전체로 보면 시스템을 유지하는 연료입니다.
-                                        하지만 빚이 감당할 수 없을 정도로 늘어나면 <b>'버블 붕괴'</b>와 <b>'경제 위기'</b>가 찾아옵니다.
-                                        우리는 이 거대한 파도 속에서 자신의 자산을 지킬 수 있는 '구명조끼(실물 자산)'를 준비해야 합니다.
+                                        은행에는 실제 현금이 별로 없다고 했죠? (약 7% 정도)
+                                        그래서 만약 사람들이 <b>"어? 은행 망하는 거 아냐?"</b> 하고 겁을 먹고 동시에 돈을 찾으러 몰려가면,
+                                        은행은 돌려줄 돈이 없어서 진짜로 망하게 됩니다.
+                                    </p>
+                                    <p>
+                                        이걸 <b>'뱅크런'</b>이라고 합니다.
+                                        그래서 정부는 <b>"5천만 원까지는 우리가 대신 갚아줄게!"(예금자보호법)</b>라고 약속해서 사람들을 안심시키는 겁니다.
                                     </p>
                                 </div>
                             </details>
@@ -130,17 +151,17 @@ export default function Chapter2Page() {
 
                         {/* 🧩 Quiz */}
                         <div className="mt-16 pt-10 border-t-2 border-dashed border-gray-200">
-                            <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">🧠 퀴즈: 개념 확인</h3>
+                            <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">🧠 퀴즈: 개념 쏙쏙</h3>
                             <div className="bg-notebook p-6 rounded-2xl border border-gray-200">
                                 <p className="font-medium text-lg mb-4 text-center">
-                                    은행이 예금액의 일부만 현금으로 보유하고 나머지는 대출할 수 있게 하는 제도는?
+                                    은행이 내 돈의 일부만 남기고 나머지는 대출해 줘서 돈을 불리는 것을 무엇이라 할까요?
                                 </p>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <button className="p-4 bg-white rounded-xl border border-gray-200 hover:border-toss-blue hover:bg-blue-50 transition-all font-medium text-left">
-                                        ① 고정환율제도
+                                        ① 돈 세탁 (Money Laundering)
                                     </button>
                                     <button className="p-4 bg-white rounded-xl border border-gray-200 hover:border-toss-blue hover:bg-blue-50 transition-all font-medium text-left text-toss-blue ring-2 ring-toss-blue ring-opacity-0 hover:ring-opacity-100">
-                                        ② 부분지급준비제도 ✅
+                                        ② 신용 창조 (Credit Creation) ✅
                                     </button>
                                 </div>
                             </div>

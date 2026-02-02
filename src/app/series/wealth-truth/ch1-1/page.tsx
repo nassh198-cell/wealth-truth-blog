@@ -69,39 +69,56 @@ export default function Chapter1_1Page() {
                             <div className="flex items-center gap-4 text-gray-400 text-sm">
                                 <span>Fact Checked ✅</span>
                                 <span className="w-1 h-1 rounded-full bg-gray-300"></span>
-                                <span>역사적 사실 기반</span>
+                                <span>쉽게 쓴 경제 이야기</span>
                             </div>
                         </header>
 
                         {/* Body Text */}
                         <div className="prose prose-lg text-gray-700 leading-8 relative z-10">
+
+                            {/* 🖼️ Visual Aid: Inflation */}
+                            <div className="my-8 rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                                <img
+                                    src="/images/ch1_inflation.png"
+                                    alt="짜장면 가격으로 보는 인플레이션"
+                                    className="w-full h-auto object-cover"
+                                />
+                                <div className="bg-gray-50 p-3 text-center text-sm text-gray-500">
+                                    ▲ 1970년 vs 2024년 짜장면 가격 비교 (돈의 가치 하락)
+                                </div>
+                            </div>
+
                             <p className="first-letter:text-5xl first-letter:font-bold first-letter:float-left first-letter:mr-3 first-letter:text-toss-blue">
-                                <b>1970년대 초반, 짜장면 한 그릇은 100원이었습니다.</b><br />
-                                2024년 현재는 평균 7,000원이 넘습니다. 약 50년 사이에 가격이 70배나 '비싸진' 걸까요?
-                                아닙니다. 짜장면의 가치가 변한 게 아니라, <b>돈의 가치가 1/70로 '녹아내린' 것입니다.</b> [출처: 한국물가정보, 2023]
+                                <b>"짜장면 한 그릇에 100원."</b><br />
+                                1970년대엔 정말 이 가격이었습니다. 그런데 지금은 7,000원이 넘습니다.
+                                짜장면 맛이 70배나 좋아진 걸까요? 아닙니다.
+                                <b>돈의 힘이 70배나 약해진 것입니다.</b> [출처: 한국물가정보, 2023]
                             </p>
 
-                            <div className="my-8 p-6 bg-gray-50 rounded-xl border border-gray-200">
+                            <div className="my-8 p-6 bg-yellow-50 rounded-xl border border-yellow-200">
                                 <h4 className="font-bold text-gray-900 mb-2 flex items-center gap-2">
-                                    📜 역사적 팩트: 1971년 닉슨 쇼크
+                                    🎫 옛날 돈은 '금 교환권'이었다?
                                 </h4>
-                                <p className="text-sm text-gray-600 mb-0">
-                                    미국의 닉슨 대통령은 "달러를 가져와도 더 이상 금으로 바꿔주지 않겠다"고 선언했습니다.
-                                    이 순간부터 돈은 '실물 가치(금)'와의 연결고리가 끊어지고, 정부와 은행의 '신용'만으로 찍어내는 종이 조각이 되었습니다.
+                                <p className="text-sm text-gray-700 mb-0">
+                                    믿기 힘들겠지만, 옛날에는 은행에 지폐를 가져가면 진짜 <b>'금(Gold)'</b>으로 바꿔줬습니다.
+                                    돈이 곧 금이었기 때문에, 함부로 돈을 많이 찍어낼 수 없었죠. 금은 공장에서 찍어낼 수 없으니까요!
                                 </p>
                             </div>
 
                             <h3 className="text-2xl font-bold text-gray-900 mt-12 mb-6">
-                                왜 우리는 점점 더 가난해질까?
+                                1971년, 돈의 족쇄가 풀렸다
                             </h3>
                             <p>
-                                월급을 아껴 저축만 하는 사람이 바보가 되는 시대입니다.
-                                자본주의 시스템은 구조적으로 인플레이션(화폐 가치 하락)을 유발하도록 설계되어 있기 때문입니다.
-                                이를 이해하지 못하면, 아무리 열심히 일해도 나의 구매력은 시간이 갈수록 줄어들게 됩니다.
+                                그런데 1971년, 미국의 닉슨 대통령이 폭탄 선언을 합니다.
+                                <b>"이제부터 달러를 가져와도 금으로 안 바꿔줍니다!"</b> (이걸 '닉슨 쇼크'라고 불러요.)
+                            </p>
+                            <p>
+                                이때부터 돈은 '금 교환권'이 아니라, 그냥 <b>'정부의 도장이 찍힌 종이'</b>가 되었습니다.
+                                족쇄가 풀리자 정부와 은행은 마음껏 돈을 찍어내기 시작했고, 돈이 넘쳐나니 물건값(짜장면 가격)은 미친 듯이 오르게 된 것이죠.
                             </p>
 
                             <p className="text-sm text-gray-400 mt-8 border-t border-gray-100 pt-4">
-                                * 본 내용은 '자본주의와 화폐 시스템'에 대한 이해를 돕기 위해 역사적 사실을 바탕으로 재구성되었습니다.
+                                * 이제 우리가 쓰는 돈은 '믿음'으로 유지되는 숫자일 뿐입니다.
                             </p>
                         </div>
 
@@ -110,18 +127,19 @@ export default function Chapter1_1Page() {
                             <details className="group">
                                 <summary className="flex justify-between items-center p-6 cursor-pointer bg-gray-50 hover:bg-gray-100 transition-colors">
                                     <h3 className="font-bold text-lg text-gray-800 flex items-center gap-2">
-                                        🌊 Deep Dive: '거북이'와 '토끼'의 경주
+                                        🌊 더 깊이 보기: 월급쟁이가 힘든 이유
                                     </h3>
                                     <span className="text-2xl transition-transform group-open:rotate-180">👇</span>
                                 </summary>
                                 <div className="p-6 md:p-8 bg-white prose prose-blue">
                                     <p>
-                                        <b>거북이(근로 소득)</b>는 성실하게 한 걸음씩 나아갑니다. 하지만 <b>토끼(자산 가격 상승)</b>는
-                                        화폐량 팽창이라는 부스터를 달고 미친 듯이 질주합니다.
+                                        월급은 덧셈(+)으로 오르지만, 물가는 곱셉(×)으로 오릅니다.
+                                        정부가 돈을 풀면 풀수록 내 월급의 가치는 살살 녹아내립니다.
                                     </p>
                                     <p>
-                                        우리는 거북이로 살면서 토끼를 잡으려고 합니다. 하지만 자본주의라는 게임판 위에서는
-                                        애초에 거북이가 토끼를 속도로 이길 수 없습니다. 우리가 해야 할 일은 **'토끼의 등에 올라타는 것(자산 확보)'**입니다.
+                                        그래서 부자들은 현금(녹는 얼음)을 들고 있지 않습니다.
+                                        그 대신 <b>'수량이 한정된 자산'</b>(부동산, 주식, 금)으로 얼른 바꿔놓습니다.
+                                        이것이 바로 인플레이션 방어의 핵심입니다.
                                     </p>
                                 </div>
                             </details>
@@ -129,17 +147,17 @@ export default function Chapter1_1Page() {
 
                         {/* 🧩 Quiz */}
                         <div className="mt-16 pt-10 border-t-2 border-dashed border-gray-200">
-                            <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">🧠 퀴즈: 팩트 체크</h3>
+                            <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">🧠 퀴즈: 개념 쏙쏙</h3>
                             <div className="bg-notebook p-6 rounded-2xl border border-gray-200">
                                 <p className="font-medium text-lg mb-4 text-center">
-                                    1971년, 달러와 금의 교환을 정지시키며 '신용 화폐' 시대를 연 사건은 무엇인가요?
+                                    옛날에는 돈을 은행에 가져가면 무엇으로 바꿔주었나요?
                                 </p>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <button className="p-4 bg-white rounded-xl border border-gray-200 hover:border-toss-blue hover:bg-blue-50 transition-all font-medium text-left">
-                                        ① 대공황 (Great Depression)
+                                        ① 다이아몬드 💎
                                     </button>
                                     <button className="p-4 bg-white rounded-xl border border-gray-200 hover:border-toss-blue hover:bg-blue-50 transition-all font-medium text-left text-toss-blue ring-2 ring-toss-blue ring-opacity-0 hover:ring-opacity-100">
-                                        ② 닉슨 쇼크 (Nixon Shock) ✅
+                                        ② 금 (Gold) 👑 ✅
                                     </button>
                                 </div>
                             </div>
