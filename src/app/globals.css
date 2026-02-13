@@ -1,3 +1,4 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
 @import "tailwindcss";
 
 :root {
@@ -8,9 +9,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  
+
   /* Nature Toss Palette */
-  --color-toss-blue: #3182F6; 
+  --color-toss-blue: #3182F6;
   --color-toss-grey: #F2F4F6;
   --color-toss-dark: #191F28;
   --color-toss-green: #205C3B;
@@ -19,11 +20,19 @@
   --font-mono: var(--font-geist-mono);
 
   --animate-press: press 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  
+
   @keyframes press {
-    0% { transform: scale(1); }
-    50% { transform: scale(0.98); }
-    100% { transform: scale(1); }
+    0% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(0.98);
+    }
+
+    100% {
+      transform: scale(1);
+    }
   }
 }
 
@@ -37,9 +46,11 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
-  letter-spacing: -0.02em; /* 📐 Tighten tracking for professional look */
-  line-height: 1.6; /* 📖 Increase line height for readability */
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  letter-spacing: -0.02em;
+  /* 📐 Tighten tracking for professional look */
+  line-height: 1.6;
+  /* 📖 Increase line height for readability */
 }
 
 /* 📝 NotebookLM Style Utility */

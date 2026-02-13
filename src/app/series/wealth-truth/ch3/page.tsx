@@ -1,178 +1,205 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import { jsonLdScript } from "@/components/seo/JsonLd";
 
 export default function Chapter3Page() {
+    // Quiz State
+    const [quizAnswer, setQuizAnswer] = useState<number | null>(null);
+
     return (
-        <div className="min-h-screen bg-notebook font-sans text-toss-dark pb-32">
-            {/* Top Navigation Bar */}
-            <nav className="p-6 border-b border-gray-200 bg-white/50 backdrop-blur-sm sticky top-0 z-50 flex justify-between items-center">
-                <Link href="/" className="text-xl font-bold tracking-tight hover:text-toss-blue transition-colors">
-                    HORANGI.<span className="text-gray-400 font-normal ml-1">Wealth Truth</span>
-                </Link>
-                <div className="text-sm font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                    Chapter 3 / 10
+        <div className="min-h-screen bg-gray-100 font-sans pb-32">
+            {/* SEO */}
+            {jsonLdScript(
+                "은행이 망한다면? (뱅크런과 예금자보호)",
+                "뱅크런의 공포와 예금자보호법의 한계, 내 돈을 지키는 현실적인 방법.",
+                "2024-02-03",
+                "https://horangi.money/images/ch3_bankrun.png"
+            )}
+
+            {/* Top Navigation */}
+            <nav className="p-4 bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200 transition-all duration-300">
+                <div className="max-w-md mx-auto flex justify-between items-center">
+                    <Link href="/" className="text-lg font-bold text-gray-900 tracking-tight font-serif hover:text-toss-blue transition-colors">
+                        HORANGI<span className="text-toss-blue">.money</span>
+                    </Link>
+                    <span className="text-xs font-bold px-3 py-1 bg-gray-900 text-white rounded-full">Ch.3</span>
                 </div>
             </nav>
 
-            <main className="max-w-7xl mx-auto p-4 md:p-8 flex flex-col lg:flex-row gap-8">
+            {/* Main Content Stack */}
+            <main className="max-w-md mx-auto p-4 flex flex-col gap-6">
 
-                {/* 👈 LEFT: Source Cards (Context) */}
-                <aside className="lg:w-1/3 flex flex-col gap-6">
-                    {/* Source Card 1: Book Info */}
-                    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-                        <div className="absolute top-0 left-0 w-2 h-full bg-toss-terra group-hover:w-3 transition-all"></div>
-                        <div className="flex items-start justify-between mb-4">
-                            <div className="text-xs font-bold text-toss-terra uppercase tracking-wider">Original Source</div>
-                            <span className="text-2xl">📕</span>
-                        </div>
-                        <h3 className="text-lg font-bold mb-2 group-hover:text-toss-terra transition-colors">왜 그들만 부자가 되는가?</h3>
-                        <p className="text-sm text-gray-600 mb-4 line-clamp-3">
-                            3장: 우리의 돈은 얼마나 안전한가. 뱅크런 사태와 예금자보호법의 한계, 그리고 진짜 '내 돈'을 지키는 방법을 알아봅니다.
+                {/* 1. Hero Title Card */}
+                <section className="relative h-[450px] w-full rounded-[2.5rem] overflow-hidden shadow-2xl bg-red-900 flex flex-col justify-end p-8 text-white group cursor-pointer hover:scale-[1.01] transition-all duration-500">
+                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black/90 z-20"></div>
+                    <div className="absolute inset-0 z-10 opacity-80">
+                        <img src="/images/ch3_bankrun.png" alt="Bank Run Background" className="w-full h-full object-cover blur-[2px] scale-110 group-hover:scale-100 transition-transform duration-700" />
+                    </div>
+
+                    <div className="relative z-30 mb-auto flex gap-2">
+                        <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-bold text-white shadow-sm">
+                            🏃‍♂️ 뱅크런
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-red-500/90 text-xs font-bold text-white shadow-sm">
+                            Crisis
+                        </span>
+                    </div>
+
+                    <div className="relative z-30">
+                        <h2 className="text-sm font-medium text-red-200 tracking-wider mb-2 uppercase font-serif">Chapter 3</h2>
+                        <h1 className="text-4xl font-serif font-bold leading-tight mb-3">
+                            은행이 망하면 <br />
+                            <span className="text-red-500 italic">내 돈은?</span>
+                        </h1>
+                        <p className="text-red-100 text-sm opacity-90 leading-relaxed">
+                            금고는 비어있다.<br />
+                            음악이 멈추면 의자는 부족할 것이다.
                         </p>
-                        <div className="flex gap-2">
-                            <span className="px-2 py-1 bg-red-50 text-red-600 text-xs font-medium rounded-md">#뱅크런</span>
-                            <span className="px-2 py-1 bg-red-50 text-red-600 text-xs font-medium rounded-md">#예금자보호법</span>
-                        </div>
                     </div>
-
-                    {/* Source Card 2: Key Note */}
-                    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-                        <div className="absolute top-0 left-0 w-2 h-full bg-toss-blue group-hover:w-3 transition-all"></div>
-                        <div className="text-xs font-bold text-toss-blue uppercase tracking-wider mb-2">Insight</div>
-                        <blockquote className="text-xl font-medium text-gray-800 leading-relaxed">
-                            "음악이 멈췄을 때 의자에 앉지 못한 사람은 예금을 잃게 된다."
-                        </blockquote>
-                        <div className="mt-4 flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                                <span className="text-xs font-bold text-gray-400">ECONOMIC TERM</span>
-                            </div>
-                            <span className="text-xs font-mono text-gray-400">Bank Run</span>
-                        </div>
-                    </div>
-                </aside>
-
-                {/* 👉 RIGHT: Interactive Ledger (Content) */}
-                <section className="lg:w-2/3 flex flex-col gap-8">
-
-                    {/* 📝 Main Note Content */}
-                    <article className="bg-white p-8 md:p-12 rounded-[2rem] shadow-sm border border-gray-100 relative min-h-[600px]">
-                        {/* Paper Texture & Lines */}
-                        <div className="absolute inset-0 pointer-events-none opacity-[0.03]"
-                            style={{ backgroundImage: 'linear-gradient(#000 1px, transparent 1px)', backgroundSize: '100% 2rem' }}>
-                        </div>
-
-                        {/* Header */}
-                        <header className="mb-10 relative z-10">
-                            <h1 className="text-4xl md:text-5xl font-black text-gray-900 mb-6 leading-tight">
-                                은행이 <span className="text-red-500">망하면</span><br />
-                                내 돈은 어떻게 될까?
-                            </h1>
-                            <div className="flex items-center gap-4 text-gray-400 text-sm">
-                                <span>쉬운 경제 ✅</span>
-                                <span className="w-1 h-1 rounded-full bg-gray-300"></span>
-                                <span>생존 지식</span>
-                            </div>
-                        </header>
-
-                        {/* Body Text */}
-                        <div className="prose prose-lg text-gray-700 leading-8 relative z-10">
-
-                            {/* 🖼️ Visual Aid: Bank Run */}
-                            <div className="my-8 rounded-2xl overflow-hidden shadow-lg border border-gray-100">
-                                <img
-                                    src="/images/ch3_bankrun.png"
-                                    alt="텅 빈 금고를 보고 놀란 호랭이"
-                                    className="w-full h-auto object-cover"
-                                />
-                                <div className="bg-gray-50 p-3 text-center text-sm text-gray-500">
-                                    ▲ 은행 금고가 텅 비었다?! (식은땀 흘리는 호랭이 🐯💦)
-                                </div>
-                            </div>
-
-                            <p className="first-letter:text-5xl first-letter:font-bold first-letter:float-left first-letter:mr-3 first-letter:text-toss-blue">
-                                상상해 보세요. 어느 날 갑자기 뉴스에서 <b>"OO은행이 위험하다!"</b>라는 소식이 터집니다.
-                            </p>
-                            <p>
-                                사람들은 불안해서 돈을 찾으러 은행으로 달려갑니다. 그런데 은행에는 현금이 아주 조금(약 7~10%)밖에 없다고 했죠?
-                            </p>
-                            <p>
-                                앞서 줄 선 몇 명만 돈을 찾아가고, 뒤에 선 사람들은 <b>"돈이 없습니다. 죄송합니다."</b>라는 말을 듣게 됩니다.
-                                이것이 바로 은행의 파산, 무시무시한 <b>'뱅크런(Bank Run)'</b>입니다.
-                            </p>
-
-                            <div className="my-8 p-6 bg-red-50 rounded-xl border-l-4 border-red-500">
-                                <h4 className="font-bold text-red-600 mb-2 flex items-center gap-2">
-                                    🚨 5,000만 원까지만! (예금자보호법)
-                                </h4>
-                                <p className="text-sm text-gray-800 mb-0">
-                                    "걱정 마세요! 나라에서 갚아줄게요!"<br />
-                                    정부는 이런 혼란을 막기 위해 <b>예금자보호법</b>을 만들었습니다.
-                                    하지만 **'원금 + 이자'를 합쳐서 딱 5,000만 원까지만** 돌려줍니다.
-                                    그 이상 넘어가는 돈은? 안타깝게도 찾기 정말 어렵습니다.
-                                </p>
-                            </div>
-
-                            <h3 className="text-2xl font-bold text-gray-900 mt-12 mb-6">
-                                그럼 우리는 어떻게 해야 할까요?
-                            </h3>
-                            <p>
-                                1. **계란을 한 바구니에 담지 마세요.** (한 은행에 5,000만 원 이상 넣지 않기)<br />
-                                2. 은행이 절대 망하지 않을 거라는 믿음을 버리고, 위기가 왔을 때를 대비한 **'비상금'**은 꼭 안전한 곳에 두세요.
-                            </p>
-
-                        </div>
-
-                        {/* 🌊 Deep Dive Accordion */}
-                        <section className="mt-12 bg-white border-2 border-gray-100 rounded-3xl overflow-hidden shadow-sm">
-                            <details className="group">
-                                <summary className="flex justify-between items-center p-6 cursor-pointer bg-gray-50 hover:bg-gray-100 transition-colors">
-                                    <h3 className="font-bold text-lg text-gray-800 flex items-center gap-2">
-                                        🌊 더 깊이 보기: SVB 사태의 교훈
-                                    </h3>
-                                    <span className="text-2xl transition-transform group-open:rotate-180">👇</span>
-                                </summary>
-                                <div className="p-6 md:p-8 bg-white prose prose-blue">
-                                    <p>
-                                        2023년 미국 실리콘밸리은행(SVB)도 뱅크런으로 36시간 만에 망했습니다.
-                                        스마트폰 뱅킹 때문에 이제는 사람들이 은행 앞에 줄을 설 필요도 없이,
-                                        <b>'터치 몇 번'으로 뱅크런이 일어나는 시대(디지털 뱅크런)</b>가 되었습니다.
-                                        우리는 더 빠르고 민감하게 경제 뉴스를 살펴봐야 합니다.
-                                    </p>
-                                </div>
-                            </details>
-                        </section>
-
-                        {/* 🧩 Quiz */}
-                        <div className="mt-16 pt-10 border-t-2 border-dashed border-gray-200">
-                            <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">🧠 퀴즈: 생존 지식</h3>
-                            <div className="bg-notebook p-6 rounded-2xl border border-gray-200">
-                                <p className="font-medium text-lg mb-4 text-center">
-                                    대한민국 예금자보호법은 은행이 망했을 때 1인당 얼마까지 보호해 줄까요?
-                                </p>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <button className="p-4 bg-white rounded-xl border border-gray-200 hover:border-toss-blue hover:bg-blue-50 transition-all font-medium text-left">
-                                        ① 전액 다 돌려준다
-                                    </button>
-                                    <button className="p-4 bg-white rounded-xl border border-gray-200 hover:border-toss-blue hover:bg-blue-50 transition-all font-medium text-left text-toss-blue ring-2 ring-toss-blue ring-opacity-0 hover:ring-opacity-100">
-                                        ② 5,000만 원까지 ✅
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Summary Footer */}
-                        <footer className="pt-12 border-t border-gray-200 flex flex-col items-center text-center mt-12">
-                            <p className="text-sm text-gray-400 font-medium tracking-widest uppercase mb-4">Chapter 3 Completed</p>
-                            <h2 className="text-2xl font-bold text-gray-900 mb-8">내 돈을 지키는 법을 배우셨군요.</h2>
-                            <Link
-                                href="/series/wealth-truth/ch4"
-                                className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 bg-toss-blue font-pj rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-toss-blue hover:bg-blue-600 hover:scale-105"
-                            >
-                                다음: 돈의 흐름을 쥐고 있는 자들 👉
-                            </Link>
-                        </footer>
-
-                    </article>
                 </section>
+
+                {/* 2. Visual Hook: Empty Vault */}
+                <section className="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 overflow-hidden">
+                    <h3 className="text-lg font-bold text-gray-900 mb-4">
+                        🚨 은행에 돈이 없다?
+                    </h3>
+                    <div className="aspect-video bg-gray-100 rounded-xl mb-4 overflow-hidden relative">
+                        {/* Placeholder for visual - using simple text visualization */}
+                        <div className="absolute inset-0 flex items-center justify-center bg-gray-800 text-white flex-col">
+                            <div className="text-5xl mb-2">💸</div>
+                            <span className="font-bold text-red-500">SYSTEM WARNING</span>
+                        </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">
+                        상상해 보세요. 뉴스에서 "OO은행 생존 위기!" 소식이 뜨고, 사람들이 은행으로 달려갑니다.
+                        하지만 은행 금고에는 <b>현금이 7~10%밖에 없습니다.</b>
+                    </p>
+                </section>
+
+                {/* 3. Core Lesson Card */}
+                <section className="bg-white rounded-[2rem] p-8 shadow-sm border border-gray-100">
+                    <div className="prose prose-gray leading-7 text-gray-600">
+                        <h3 className="text-xl font-bold text-gray-900 mb-4 font-serif">
+                            5,000만 원의 <br />보이지 않는 선
+                        </h3>
+                        <p>
+                            다행히 정부는 <b>'예금자보호법'</b>이라는 안전장치를 만들었습니다. 은행이 망해도 정부가 대신 갚아준다는 약속이죠.
+                        </p>
+
+                        <div className="my-6 p-5 bg-gray-50 rounded-2xl border-l-4 border-gray-800">
+                            <span className="text-xs font-bold text-gray-500 uppercase">Protection Limit</span>
+                            <div className="text-2xl font-black text-gray-900 mt-1">
+                                ₩ 50,000,000
+                            </div>
+                            <p className="text-sm text-gray-500 mt-2 mb-0">
+                                원금 + 이자 포함,<br />1인당, 금융기관별.
+                            </p>
+                        </div>
+
+                        <p>
+                            하지만 그 이상은요? <b className="text-red-500">돌려받지 못할 확률이 매우 높습니다.</b>
+                            그래서 부자들은 절대 한 은행에 5천만 원 이상을 넣어두지 않습니다 (계란을 한 바구니에 담지 마라!).
+                        </p>
+                    </div>
+                </section>
+
+                {/* 4. Deep Dive Card (Collapsible) */}
+                <section className="bg-[#1a1a1a] rounded-[2rem] overflow-hidden shadow-2xl transition-all duration-300">
+                    <details className="group">
+                        <summary className="flex items-center justify-between p-8 cursor-pointer list-none">
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center border border-gray-700 text-xl">📱</div>
+                                <div>
+                                    <span className="text-red-400 text-[10px] font-bold uppercase tracking-widest">Deep Dive</span>
+                                    <h3 className="text-white font-bold text-lg">디지털 뱅크런</h3>
+                                </div>
+                            </div>
+                            <span className="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-white transition-transform group-open:rotate-180">▼</span>
+                        </summary>
+
+                        <div className="px-8 pb-8 pt-0">
+                            <div className="h-px w-full bg-gray-800 mb-6"></div>
+                            <div className="prose prose-invert prose-sm text-gray-300">
+                                <p>
+                                    2023년 미국 실리콘밸리은행(SVB) 파산 사태는 더욱 충격적이었습니다.
+                                    사람들이 은행 앞에 줄을 설 필요도 없이, <b>스마트폰으로 단 몇 시간 만에</b> 수조 원을 인출해버렸기 때문입니다.
+                                </p>
+                                <p>
+                                    우리는 이제 빛의 속도로 돈이 증발할 수 있는 시대를 살고 있습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                </section>
+
+                {/* 5. Interactive Quiz Card */}
+                <section className="bg-red-600 rounded-[2.5rem] p-8 shadow-xl text-white relative overflow-hidden">
+                    <div className="relative z-10">
+                        <div className="flex items-center justify-between mb-6">
+                            <h3 className="text-2xl font-bold">🦁 생존 퀴즈</h3>
+                            <span className="bg-white/20 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md">Quiz</span>
+                        </div>
+
+                        <p className="mb-8 font-medium text-red-100 text-lg leading-relaxed">
+                            대한민국 예금자보호법은 은행이 망했을 때 1인당 얼마까지 보호해 줄까요?
+                        </p>
+
+                        <div className="flex flex-col gap-3">
+                            <button
+                                onClick={() => setQuizAnswer(1)}
+                                className={`py-4 px-6 rounded-2xl font-bold text-left transition-all duration-300 flex justify-between items-center ${quizAnswer === 1
+                                    ? "bg-white text-red-600 ring-4 ring-red-300"
+                                    : "bg-red-700 text-red-100 hover:bg-red-500"
+                                    }`}
+                            >
+                                <span>① 5,000만 원 까지 🛡️</span>
+                                {quizAnswer === 1 && <span>✅ 정답!</span>}
+                            </button>
+
+                            <button
+                                onClick={() => setQuizAnswer(2)}
+                                className={`py-4 px-6 rounded-2xl font-bold text-left transition-all duration-300 flex justify-between items-center ${quizAnswer === 2
+                                    ? "bg-white text-red-600 scale-100 ring-4 ring-red-300"
+                                    : "bg-red-700 text-red-100 hover:bg-red-500"
+                                    }`}
+                            >
+                                <span>② 전액 다 돌려준다 💰</span>
+                                {quizAnswer === 2 && <span>❌ 땡!</span>}
+                            </button>
+                        </div>
+
+                        {/* Feedback Message */}
+                        {quizAnswer === 1 && (
+                            <div className="mt-6 p-4 bg-red-500/50 rounded-xl border border-red-400/50 animate-fade-in">
+                                <p className="text-sm">
+                                    <b>정답입니다! 👏</b><br />
+                                    항상 최악의 상황을 대비하는 것이 투자의 첫걸음입니다.
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                </section>
+
+                {/* Support Card */}
+                <section className="bg-gray-100 rounded-[2rem] p-6 text-center border border-gray-200">
+                    <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Support the Creator</p>
+                    <button className="w-full py-4 bg-gray-900 hover:bg-black text-white rounded-2xl font-bold shadow-lg transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <span>☕</span>
+                        <span>호랭이에게 커피 사주기</span>
+                    </button>
+                </section>
+
+                {/* Navigation */}
+                <div className="flex justify-between items-center px-4 pt-2 pb-10">
+                    <Link href="/series/wealth-truth/ch2" className="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">
+                        ← 2장: 신용팡조
+                    </Link>
+                    <Link href="/series/wealth-truth/ch4" className="text-sm font-bold text-gray-900 border-b-2 border-gray-900 hover:text-toss-blue hover:border-toss-blue transition-all">
+                        4장: 돈의 수도꼭지 →
+                    </Link>
+                </div>
 
             </main>
         </div>
